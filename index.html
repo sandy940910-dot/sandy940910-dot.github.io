@@ -108,7 +108,10 @@ h1 .en{display:block;font-family:Archivo,sans-serif;font-weight:900;letter-spaci
   .cell:nth-child(even){padding-left:28px}
 }
 .cell h4{margin:0 0 6px;font-size:12px;font-weight:900;letter-spacing:.22em}
+.cell .co{margin:18px 0 4px;font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--ink);border-top:1px solid var(--hair);padding-top:14px}
+.cell .co:first-of-type{margin-top:2px;border-top:0;padding-top:0}
 .cell p{margin:0;font-size:15.5px;color:var(--muted)}
+.cell p+p{margin-top:10px}
 .cell p strong{color:var(--ink)}
 .cell.link{background:var(--panel);padding:16px 18px}
 @media(min-width:760px){.cell.link{padding-left:28px}}
@@ -193,6 +196,9 @@ h1 .en{display:block;font-family:Archivo,sans-serif;font-weight:900;letter-spaci
 .product figcaption{border-top:0;margin-top:8px;padding:0 2px 4px;flex-wrap:wrap;letter-spacing:.06em}
 .product.wide figcaption{padding:10px 14px 12px;margin-top:0}
 @media(max-width:560px){.products{gap:12px}.product{padding:12px 12px 8px}.idea .steps span{flex:1 1 42%}.case .steps span{flex:1 1 30%}}
+.ro-visual{width:min(312px,70vw);margin:26px auto 0}
+.ro-visual img{aspect-ratio:auto;object-fit:contain}
+.ro-visual figcaption{flex-direction:column;gap:3px}
 
 /* tech detail */
 details.tech{margin-top:18px;border:1.5px solid var(--line)}
@@ -288,8 +294,20 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
 .certs .label{font-family:Archivo,sans-serif;font-size:11px;font-weight:800;letter-spacing:.24em;margin-right:6px}
 .certs .chip.small{font-size:12.5px;padding:4px 12px}
 .colophon{margin-top:34px;padding-top:14px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--faint);font-weight:700;letter-spacing:.06em}
+/* side elevator nav */
+.elevator{position:fixed;right:max(14px,calc((100vw - 1180px)/2 - 52px));top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:10px 0;flex-wrap:nowrap}
+.elevator::before{content:"";position:absolute;top:14px;bottom:14px;left:50%;width:1px;background:var(--hair);transform:translateX(-50%)}
+.elevator a{position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;min-height:0;padding:0;text-decoration:none}
+.elevator .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);transition:transform .18s ease,background .18s ease}
+.elevator a:hover .dot,.elevator a:focus-visible .dot{transform:scale(1.35)}
+.elevator a.active .dot{background:var(--ink);transform:scale(1.45)}
+.elevator .tip{position:absolute;right:calc(100% + 8px);top:50%;transform:translate(4px,-50%);white-space:nowrap;background:var(--invert-bg);color:var(--invert-ink);font-size:12.5px;font-weight:800;letter-spacing:.04em;line-height:1;padding:7px 11px;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.elevator a:hover .tip,.elevator a:focus-visible .tip{opacity:1;transform:translate(0,-50%)}
+.elevator a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
+@media(max-width:760px){.elevator{display:none}}
+section[id],article[id],div[id],footer[id]{scroll-margin-top:18px}
 @media print{
-  nav{display:none}
+  nav,.elevator{display:none}
   body{padding-bottom:0}
   .case,.research,.tl-item{break-inside:avoid}
 }
@@ -309,10 +327,24 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
   </div>
 </header>
 
+<nav class="elevator" aria-label="快速跳轉">
+  <a href="#top" aria-label="跳到首頁"><span class="tip">首頁</span><span class="dot"></span></a>
+  <a href="#experience" aria-label="跳到經歷與學歷"><span class="tip">經歷與學歷</span><span class="dot"></span></a>
+  <a href="#honors" aria-label="跳到榮譽與證照"><span class="tip">榮譽與證照</span><span class="dot"></span></a>
+  <a href="#case-01" aria-label="跳到案例 01 多模態 RAG"><span class="tip">01 RAG</span><span class="dot"></span></a>
+  <a href="#case-02" aria-label="跳到案例 02 杜倫碩論需求預測"><span class="tip">02 杜倫碩論</span><span class="dot"></span></a>
+  <a href="#case-03" aria-label="跳到案例 03 供應鏈模擬"><span class="tip">03 供應鏈模擬</span><span class="dot"></span></a>
+  <a href="#case-04" aria-label="跳到案例 04 MSI 歐洲電商"><span class="tip">04 MSI</span><span class="dot"></span></a>
+  <a href="#case-05" aria-label="跳到案例 05 東森購物"><span class="tip">05 東森</span><span class="dot"></span></a>
+  <a href="#research" aria-label="跳到研究基礎"><span class="tip">研究基礎</span><span class="dot"></span></a>
+  <a href="#idea" aria-label="跳到應用構想"><span class="tip">應用構想</span><span class="dot"></span></a>
+  <a href="#contact" aria-label="跳到聯絡方式"><span class="tip">聯絡</span><span class="dot"></span></a>
+</nav>
+
 <main class="wrap">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="hero-grid">
       <div>
         <div class="kicker">Business Analytics × Product × Supply Chain</div>
@@ -419,7 +451,7 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
     </div>
   </div>
 
-  <div class="honors" aria-label="榮譽">
+  <div class="honors" id="honors" aria-label="榮譽">
     <div class="honor"><b>2018</b><span>富邦管理碩士論文獎・資訊管理組佳作</span></div>
     <div class="honor"><b>2021</b><span>TSSCI 期刊《產業與管理論壇》發表</span></div>
     <div class="honor"><b>2023</b><span>MSI 內部創新行銷獎</span></div>
@@ -439,12 +471,12 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
 
   <!-- CASES -->
   <div class="sec-head" id="cases">
-    <h2>精選案例</h2><span class="en">Selected Work 01–04</span>
+    <h2>精選案例</h2><span class="en">Selected Work 01–05</span>
   </div>
   <p class="sec-note">每個案例都用同一個讀法：問題是什麼、怎麼做的、結果數字、以及它如何對應半導體／AI 的 PM、分析師與供應鏈規劃工作。</p>
 
   <!-- 01 RAG -->
-  <article class="case">
+  <article class="case" id="case-01">
     <div><div class="case-no">01</div><div class="case-tag">AI 產品・NLP</div></div>
     <div>
       <h3>多模態 RAG：把產業報告變成可查詢的結構化洞察</h3>
@@ -468,7 +500,7 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
   </article>
 
   <!-- 02 Dissertation -->
-  <article class="case">
+  <article class="case" id="case-02">
     <div><div class="case-no">02</div><div class="case-tag">杜倫碩論・需求預測</div></div>
     <div>
       <h3>124 萬筆交易的需求預測：總經指標真的有幫助嗎？</h3>
@@ -503,7 +535,7 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
   </article>
 
   <!-- 03 Supply chain -->
-  <article class="case">
+  <article class="case" id="case-03">
     <div><div class="case-no">03</div><div class="case-tag">供應鏈・作業研究</div></div>
     <div>
       <h3>產能配置與安全庫存：把取捨算成數字</h3>
@@ -516,22 +548,15 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
     </div>
   </article>
 
-  <!-- 04 Operations -->
-  <article class="case">
+  <!-- 04 MSI -->
+  <article class="case" id="case-04">
     <div><div class="case-no">04</div><div class="case-tag">產品管理・營運成果</div></div>
     <div>
-      <h3>從產品定義到上市：歐洲電商與品類營收的實績</h3>
+      <h3>從產品定義到上市：歐洲電商與 CyberCircuit 產品線</h3>
       <div class="grid">
-        <div class="cell"><h4>問題</h4><p>歐洲電商市場要成長、品類營收要放大，同時還要推出電商獨家產品線——定價、產品與通路必須一起設計。</p></div>
-        <div class="cell"><h4>方法</h4><p>MSI 期間以 <strong>Bundle 定價</strong>拉動營收；並主導電商獨家產品線 <strong>CyberCircuit</strong>（棒球帽、地墊、回收 PET 側背包）：市場研究、設計打樣、量產議價，與法務查商標與美歐法規，經 <strong>SGS 做 EU 與 GRS 認證</strong>，自<strong>深圳前海保稅倉</strong>協調報關海運至德、法、波三倉，再負責銷售與行銷。東森期間負責遊戲／3C 品類的商品企劃與營運。</p></div>
-        <div class="cell"><h4>結果</h4>
-          <p><span class="big-result">121<small>%</small></span> 2023 年法國市場達成率；Bundle 定價使月營收 <strong>MoM +42%</strong>；獲 <strong>2023 MSI 內部創新行銷獎</strong>；CyberCircuit 成為 <strong>MSI 電商熱銷系列之一</strong>；側背包為 <strong>100% recycled PET（GRS 認證）</strong>，每單捐 1 美元給海洋保育組織 Parley。每個市場規則都不同——標籤語言、註冊與宣稱規定各異，是這條產品線教我最深的一課。</p>
-          <div class="viz" aria-label="東森品類月營收成長">
-            <div class="bar-row"><span>東森起點</span><span class="bar-track"><span class="bar-fill" style="width:6.7%"></span></span><span class="val">NT$200 萬</span></div>
-            <div class="bar-row"><span>東森成果</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="val">NT$3,000 萬</span></div>
-            <div class="viz-note">遊戲／3C 品類月營收 NT$200 萬 → NT$3,000 萬，YoY +1,400%（長條依金額比例）</div>
-          </div>
-        </div>
+        <div class="cell"><h4>問題</h4><p>在 MSI，歐洲電商市場要成長，同時還要推出電商獨家產品線——定價、產品與通路必須一起設計。</p></div>
+        <div class="cell"><h4>方法</h4><p>2021–2024 年於 MSI 微星科技總部任歐洲電商營運管理師，以 <strong>Bundle 定價</strong>拉動營收；並主導電商獨家產品線 <strong>CyberCircuit</strong>（棒球帽、地墊、回收 PET 側背包）：市場研究、設計打樣、量產議價，與法務查商標與美歐法規，經 <strong>SGS 做 EU 與 GRS 認證</strong>，自<strong>深圳前海保稅倉</strong>協調報關海運至德、法、波三倉，再負責銷售與行銷。</p></div>
+        <div class="cell"><h4>結果</h4><p><span class="big-result">121<small>%</small></span> 2023 年法國市場達成率；Bundle 定價使月營收 <strong>MoM +42%</strong>；獲 <strong>2023 MSI 內部創新行銷獎</strong>；CyberCircuit 成為 <strong>MSI 電商熱銷系列之一</strong>；側背包為 <strong>100% recycled PET（GRS 認證）</strong>，每單捐 1 美元給海洋保育組織 Parley。每個市場規則都不同——標籤語言、註冊與宣稱規定各異，是這條產品線教我最深的一課。</p></div>
         <div class="cell link"><h4>與半導體／AI 職缺的連結</h4><p>產品全週期管理、與工廠議價協作、認證與定價上市——是 PM 與供應鏈角色都要面對的跨部門協作；營收數字證明這些決策真的落地。</p></div>
       </div>
       <div class="products">
@@ -549,9 +574,9 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
         </figure>
       </div>
       <div class="contact-links">
-        <a href="https://fr-store.msi.com/products/cybercircuit-pouch10o-exclusive-merchadise" target="_blank" rel="noopener noreferrer">MSI 法國官方商店｜Parley 合作活動頁 ↗</a>
+        <a href="https://fr.msi.com/Landing/change-for-the-oceans" target="_blank" rel="noopener noreferrer">MSI 法國官網｜Change for the Oceans 活動頁 ↗</a>
       </div>
-      <p class="viz-note">CyberCircuit 在歐洲各電商站皆有販售；此連結為環保包包與環保組織 Parley 合作的專屬活動頁（法國版範例），每單捐 1 美元支持海洋保育。</p>
+      <p class="viz-note">CyberCircuit 在歐洲各電商站販售，此為 MSI 法國官網與 Parley 合作的 Change for the Oceans 活動頁（法國版範例），每筆訂單捐 1 美元支持海洋保育。</p>
       <div class="steps" aria-label="CyberCircuit 產品全週期">
         <span><i>STEP 1</i>市場研究</span>
         <span><i>STEP 2</i>設計打樣</span>
@@ -561,6 +586,41 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
         <span><i>STEP 6</i>保稅倉出貨</span>
         <span><i>STEP 7</i>報關海運</span>
         <span><i>STEP 8</i>銷售行銷</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05 Eastern Home Shopping -->
+  <article class="case" id="case-05">
+    <div><div class="case-no">05</div><div class="case-tag">產品企劃・跨部門專案</div></div>
+    <div>
+      <h3>品類營收放大與異業合作：東森購物 3C／遊戲品類</h3>
+      <div class="grid">
+        <div class="cell"><h4>問題</h4><p>3C／遊戲品類競爭激烈，要放大品類營收，也要做出能帶來流量與轉換的異業合作活動。</p></div>
+        <div class="cell"><h4>方法</h4>
+          <p>2018–2021 年於東森購物任 <strong>3C 商品企劃專員／PM</strong>，負責遊戲／3C 品類的選品、定價與促銷節奏，把商品與通路的節奏對齊。</p>
+          <p>代表專案：<strong>東森購物 X MyCard《RO仙境傳說：新世代的誕生》異業合作</strong>（2021 年 618 檔期），擔任<strong>專案負責人</strong>，帶領設計、前後端、行銷、客服跨部門完成：規劃活動內容、曝光資源交換談判、簽訂合約書、企劃網頁視覺設計、執行活動（組版維護、分析數據、處理客訴、與廠商聯繫）。</p>
+        </div>
+        <div class="cell"><h4>結果</h4>
+          <p><span class="big-result">NT$3,000<small> 萬</small></span><br>遊戲／3C 品類月營收自 <strong>NT$200 萬成長至 NT$3,000 萬</strong>，<strong>YoY +1,400%</strong>。</p>
+          <div class="viz" aria-label="東森品類月營收成長">
+            <div class="bar-row"><span>東森起點</span><span class="bar-track"><span class="bar-fill" style="width:6.7%"></span></span><span class="val">NT$200 萬</span></div>
+            <div class="bar-row"><span>東森成果</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="val">NT$3,000 萬</span></div>
+            <div class="viz-note">遊戲／3C 品類月營收 NT$200 萬 → NT$3,000 萬，YoY +1,400%（長條依金額比例）</div>
+          </div>
+        </div>
+        <div class="cell link"><h4>與半導體／AI 職缺的連結</h4><p>跨部門專案負責人經驗、與外部夥伴談判與簽訂合約、活動數據分析與客訴處理的閉環——對應 PM 與供應鏈角色的跨部門協作與外部供應商管理。</p></div>
+      </div>
+      <figure class="product ro-visual">
+        <img src="img6.jpg" alt="東森購物 X MyCard《RO仙境傳說：新世代的誕生》異業合作 MyCard 專屬卡，10000 點卡面與遊戲角色" width="500" height="500" loading="lazy">
+        <figcaption><span>東森購物 X MyCard《RO仙境傳說：新世代的誕生》異業合作 MyCard 專屬卡</span><span class="en">EASTERN × MyCard</span></figcaption>
+      </figure>
+      <div class="steps" aria-label="RO 異業合作專案內容">
+        <span><i>STEP 1</i>規劃活動內容</span>
+        <span><i>STEP 2</i>曝光資源交換談判</span>
+        <span><i>STEP 3</i>簽訂合約書</span>
+        <span><i>STEP 4</i>企劃網頁視覺設計</span>
+        <span><i>STEP 5</i>執行活動：組版維護・數據分析・客訴處理・廠商聯繫</span>
       </div>
     </div>
   </article>
@@ -647,17 +707,17 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
     </div>
   </section>
 
-  <footer>
+  <footer id="contact">
     <div class="foot-grid">
       <div>
         <p class="foot-big">用數據做決策，<br>把決策做成產品。</p>
-        <p class="foot-sub">需求預測、供應鏈規劃、商業分析與產品管理——四個案例，四種證據。歡迎在面試時深入聊任何一個案例的方法與取捨，也歡迎透過 LinkedIn 與我聯繫。</p>
+        <p class="foot-sub">需求預測、供應鏈規劃、商業分析與產品管理——五個案例，五種證據。歡迎在面試時深入聊任何一個案例的方法與取捨，也歡迎透過 LinkedIn 與我聯繫。</p>
         <div class="contact-links">
           <a href="https://www.linkedin.com/in/sandywu279/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
       <figure class="foot-photo">
-        <img src="img6.jpg" alt="吳彧菁蹲在色彩繽紛的鬱金香花田後方微笑" width="1206" height="1608" loading="lazy">
+        <img src="img7.jpg" alt="吳彧菁蹲在色彩繽紛的鬱金香花田後方微笑" width="1206" height="1608" loading="lazy">
         <figcaption><span>荷蘭庫肯霍夫花園</span><span class="en">KEUKENHOF, NETHERLANDS</span></figcaption>
       </figure>
       <div class="gh">
@@ -673,5 +733,34 @@ footer{margin-top:70px;border-top:3px solid var(--line);padding:28px 0 46px}
   </footer>
 
 </main>
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.elevator a'));
+  var byId = {};
+  links.forEach(function(a){ byId[a.getAttribute('href').slice(1)] = a; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a === byId[id];
+      a.classList.toggle('active', on);
+      if(on){ a.setAttribute('aria-current','true'); } else { a.removeAttribute('aria-current'); }
+    });
+  }
+  if('IntersectionObserver' in window){
+    var visible = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ visible[e.target.id] = e.isIntersecting; });
+      for(var i = links.length - 1; i >= 0; i--){
+        var id = links[i].getAttribute('href').slice(1);
+        if(visible[id]){ setActive(id); break; }
+      }
+    }, { rootMargin: '-38% 0px -52% 0px' });
+    links.forEach(function(a){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ io.observe(el); }
+    });
+  }
+  setActive('top');
+})();
+</script>
 </body>
 </html>
